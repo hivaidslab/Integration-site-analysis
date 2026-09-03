@@ -1,6 +1,6 @@
 # Integration-site-analysis
 
-Locates HIV integration sites in the human genome from sequencing reads by:
+Locates HIV-1 integration sites in the human genome from sequencing reads by:
 
 1. Finding U3 and U5 LTR-flanking motif matches in each read.
 2. Extracting the 100 bp of genomic sequence adjacent to each match
@@ -47,7 +47,7 @@ python Integration_site_analysis.py \
 ```
 
 By default the script uses the lab's standard U3/U5 LTR flanking motifs;
-override them if needed:
+edit them if needed:
 
 ```bash
 python Integration_site_analysis.py \
@@ -64,7 +64,7 @@ A text file where each line lists a read ID and the integration site(s)
 found for it, e.g.:
 
 ```
-Read ID: read_00123, U5 on Chromosome: 7 (Query: 12-100); U3 on Chromosome: 7 (Query: 1-88)
+Read ID: read_123, U5 on Chromosome: 7 (Query: 12-100); U3 on Chromosome: 7 (Query: 1-88)
 ```
 
 Reads with no BLAST hit against the human genome are omitted from the
@@ -77,5 +77,5 @@ output.
 3. Run the command above, pointing `--input` at your reads FASTA and
    `--blast-db` at your database prefix.
 
-No paths need to be edited in the script — everything is passed via
+No paths need to be edited in the script. Everything is passed via
 command-line arguments.
